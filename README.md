@@ -133,6 +133,14 @@ A single-cycle RISC-V processor written in Verilog. Every instruction is fetched
 | Register File | `reg_file.v` | 32 x 32-bit registers, 2 read ports, 1 write port, x0 hardwired to zero |
 | Top level | `cpu.v` | Wires the datapath together, including next-PC and branch logic |
 
+Each module has its own testbench (`pc_tb.v`, `imem_tb.v`, `control_tb.v`, `alu_ctrl_tb.v`, `alu32_tb.v`, `imm_gen_tb.v`, `reg_file_tb.v`) and was tested on its own before integration.
+
+### Supported instructions
+- **Tested end to end:** `add`, `sub`, `addi` (cpu_tb.v checks every register)
+- **Decoded, not yet tested end to end:** `and`, `or`, `xor`, `sll`, `srl`, `slt` and their immediate forms (`andi`, `ori`, `xori`, `slli`, `srli`, `slti`)
+- **Wired, not yet tested:** `beq`
+- **Not yet supported:** loads/stores (no data memory), other branches, `sra`/`srai`, `sltu`, `lui`, `auipc`, `jal`, `jalr`
+
 ### Block diagram
 ```mermaid
 flowchart LR
